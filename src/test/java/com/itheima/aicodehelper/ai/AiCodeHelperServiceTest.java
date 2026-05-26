@@ -30,4 +30,10 @@ class AiCodeHelperServiceTest {
         String result = aiCodeHelperService.chat("怎么学习java，有什么常见的面试题?");
         System.out.println(result);
     }
+
+    @Test
+    void chatWithTools(){
+        String result = aiCodeHelperService.chat("怎么学习java，有什么常见的面试题?");
+        System.out.println(result);
+    }
 }
