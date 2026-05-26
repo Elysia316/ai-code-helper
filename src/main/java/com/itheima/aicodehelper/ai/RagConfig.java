@@ -7,6 +7,7 @@ import dev.langchain4j.data.document.loader.FileSystemDocumentLoader;
 import dev.langchain4j.data.document.parser.TextDocumentParser;
 import dev.langchain4j.data.document.splitter.DocumentSplitters;
 import dev.langchain4j.data.segment.TextSegment;
+import dev.langchain4j.model.embedding.DisabledEmbeddingModel;
 import dev.langchain4j.model.embedding.EmbeddingModel;
 import dev.langchain4j.rag.content.retriever.ContentRetriever;
 import dev.langchain4j.rag.content.retriever.EmbeddingStoreContentRetriever;
@@ -36,6 +37,10 @@ public class RagConfig {
 
     @Bean
     public EmbeddingModel embeddingModel() {
+        if (dashScopeApiKey == null || dashScopeApiKey.isBlank()) {
+            return new DisabledEmbeddingModel();
+        }
+
         return QwenEmbeddingModel.builder()
                 .apiKey(dashScopeApiKey)
                 .modelName(defaultIfBlank(embeddingModelName, QwenModelName.TEXT_EMBEDDING_V2))
